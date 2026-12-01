@@ -11,6 +11,6 @@
 /favicon/favicon.ico /favicon.ico 301
 
 # Vanity booking URL.
-/book https://cal.com/quentinaslan/30min 302
-/fr/book https://cal.com/quentinaslan/30min 302
-/es/book https://cal.com/quentinaslan/30min 302
+/book https://cal.com/quentinaslan/30min 301
+/fr/book https://cal.com/quentinaslan/30min 301
+/es/book https://cal.com/quentinaslan/30min 301
