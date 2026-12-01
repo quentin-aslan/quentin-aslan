@@ -9,3 +9,8 @@
 /resume/CV_ASLAN_QUENTIN_EN.pdf /cv/Quentin-Aslan-CV-EN.pdf 301
 /resume/CV_ASLAN_QUENTIN_FR.pdf /cv/Quentin-Aslan-CV-FR.pdf 301
 /favicon/favicon.ico /favicon.ico 301
+
+# Vanity booking URL.
+/book https://cal.com/quentinaslan/30min 302
+/fr/book https://cal.com/quentinaslan/30min 302
+/es/book https://cal.com/quentinaslan/30min 302
