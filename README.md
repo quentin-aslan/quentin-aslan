@@ -1,77 +1,72 @@
-# quentinaslan.com
+<div align="center">
 
-Source of [quentinaslan.com](https://quentinaslan.com), the portfolio of Quentin Aslan, senior full-stack engineer. English, French and Spanish.
+# Quentin Aslan
 
-## Principles
+**Senior full-stack engineer, freelance.** I implement AI in large companies.<br>
+AI in the enterprise · GLS France, AXA France, Bell Canada · founder of Railora · Barcelona
 
-- **HTML first.** Every page is prerendered at build time and ships **no JavaScript bundle**. Search engines, AI assistants and screen readers get the full content in the first response.
-- **One content file.** Everything shown on the site lives in [`content/profile.json`](content/profile.json), in three languages. Long texts (case studies, the blog post) are Markdown files next to it.
-- **Accessible by construction.** WCAG 2.2 AA: landmarks, one `h1` per page, skip link, visible focus, 24 px targets, AA contrast, `lang` on every page and quote, no content hidden behind animation.
-- **Right language.** One inline line on translated English pages sends visitors arriving from outside to `/fr` or `/es` according to their browser languages. Links inside the site never redirect, so a manual choice sticks without a cookie. Crawlers stay on English, the `x-default`.
-- **One live block.** The home page's Railora band ships as static HTML. `public/railora-live.js` (no dependency) then fetches `api.railora.app` every minute while the tab is visible, and shows live numbers and a running train only when the feed is less than 10 minutes old. The train is drawn like the app's iOS Live Activity and links to its live page on railora.app; operator logos in `public/operators/` are copied from the Railora web app.
-- **As few moving parts as possible.** Two runtime dependencies (`nuxt`, `marked`) and Wrangler for deploys, plain CSS with custom properties, three self-hosted fonts (Newsreader, Schibsted Grotesk, JetBrains Mono).
+[![Website](https://img.shields.io/badge/quentinaslan.com-000?style=for-the-badge&logo=safari&logoColor=white)](https://quentinaslan.com)
+[![Book a call](https://img.shields.io/badge/Book_a_30_min_call-0a7cff?style=for-the-badge&logo=googlecalendar&logoColor=white)](https://quentinaslan.com/book)
+[![Email](https://img.shields.io/badge/contact@quentinaslan.com-444?style=for-the-badge&logo=gmail&logoColor=white)](mailto:contact@quentinaslan.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/quentin-aslan)
+[![Malt](https://img.shields.io/badge/Malt-fc5757?style=for-the-badge)](https://www.malt.fr/profile/quentinaslan)
+
+</div>
+
+## Available for new contracts
+
+I put AI to work inside large companies: shared tooling, internal assistants, RAG and MCP servers, on top of the Vue, Java, Go and Node.js services around them.
+
+- **Portfolio, case studies, CV (EN / FR / ES):** [quentinaslan.com](https://quentinaslan.com)
+- **30 minutes to talk about your project:** [quentinaslan.com/book](https://quentinaslan.com/book)
+- **Email:** [contact@quentinaslan.com](mailto:contact@quentinaslan.com)
+
+## What I do
+
+I implement AI inside international companies, with tools that dozens of developers use every day.
+
+- **AI adoption at scale.** A shared Claude Code and Copilot plugin (skills, commands, guardrail hooks) used by 30+ developers, with the training that makes teams actually use it. Release preparation went from ~90 to 30-45 minutes.
+- **RAG and MCP.** Architecture of an internal RAG system, an AWS MCP server, and a public MCP server for [Railora](https://railora.app).
+- **Secure GPT.** Currently on AXA's [Secure GPT](https://www.axa.com/en/press/press-releases/axa-offers-securegenerative-ai-to-employees) programme, the internal generative AI service for its employees.
+- **Cybersecurity and networks.** An industrial Linux router (firewall, VPN, routing) deployed at CNES and the Stade de France.
+- **Accessible, real-time products.** Vue, React and Next.js interfaces to WCAG AA and the European Accessibility Act, on Java, Go and Node.js backends on AWS.
+
+## Around the world
+
+- **2.5 years in Canada and the USA**, working in product teams.
+- **Back to France by train**, overland from Southeast Asia. That trip is how Railora started.
+- Now based in **Barcelona**, working remotely across Europe.
+
+## Projects
+
+| Project | What it is | Stack |
+|---|---|---|
+| **[Railora](https://railora.app)** | Live train tracker for iPhone, built alone. Several thousand users, 11 countries, Live Activities, public MCP server for Claude and ChatGPT. | SwiftUI, TypeScript, Cloudflare Workers, Durable Objects, GTFS-RT |
+| **[Mémoire](https://github.com/quentin-aslan/Memoire)** | iOS spaced-repetition app for adults with ADHD, FSRS v5 scheduling and a home-screen widget. | SwiftUI, SwiftData, WidgetKit |
+| **[Max-Explorer](https://github.com/quentin-aslan/max-explorer)** | Finds the free TGV and Intercités routes sncf-connect hides, as a list and on a map, from SNCF open data. | Nuxt, PostgreSQL, Docker |
+| **[sensor-go](https://github.com/quentin-aslan/sensor-go)** | Intercom wired to an ESP32 so the building door and gate open from my phone. | C, Go, WireGuard |
+| **[Easy Router](https://github.com/quentin-aslan/easy-router)** | Raspberry Pi travel router: public Wi-Fi in, hotspot out, everything through a VPN. | Python Flask, Vue 3, nmcli |
+| **[T-IOT-902](https://github.com/quentin-aslan/T-IOT-902)** | LoRa air-quality sensor with GPS. | C++, PlatformIO, ESP32 |
+
+Also: [Interrègne](https://quentinaslan.com/work/interregne), a publishing platform for an online review (Next.js, Payload).
 
 ## Stack
 
-| Layer | Choice |
-|---|---|
-| Framework | [Nuxt 4](https://nuxt.com) with `features.noScripts`, `nuxt generate` |
-| Content | `content/profile.json` + `content/**/*.md`, rendered with `marked` at build time |
-| Styles | `app/assets/main.css` (no framework): light and dark palettes that follow `prefers-color-scheme`, with a header button that forces one (an inline `<head>` script remembers the choice in `localStorage`; screen only, print stays light), editorial serif display, CSS-only motion (`animation-timeline: view()`), disabled under `prefers-reduced-motion` |
-| Hosting | Cloudflare Workers, static assets only ([`wrangler.jsonc`](wrangler.jsonc)) |
-| SEO | canonical, `hreflang` (en, fr, es, x-default), Open Graph, JSON-LD (`ProfilePage`, `Person`, `Article`, `BreadcrumbList`), [`sitemap.xml`](server/routes/sitemap.xml.ts), [`robots.txt`](public/robots.txt), [`llms.txt`](server/routes/llms.txt.ts) |
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-42b883?logo=vuedotjs&logoColor=white)
+![Nuxt](https://img.shields.io/badge/Nuxt-00dc82?logo=nuxt&logoColor=white)
+![React](https://img.shields.io/badge/React-149eca?logo=react&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000?logo=nextdotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5fa04e?logo=nodedotjs&logoColor=white)
+![Java](https://img.shields.io/badge/Java-e11f21?logo=openjdk&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00add8?logo=go&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-f05138?logo=swift&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232f3e?logo=amazonwebservices&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-f38020?logo=cloudflare&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ed?logo=docker&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-844fba?logo=terraform&logoColor=white)
 
-## Structure
+## About this repository
 
-```
-content/
-  profile.json            all data and UI strings, in en / fr / es
-  work/<slug>.<lang>.md   case studies
-  letters/<name>.<lang>.md recommendation letters (full text)
-  blog/<slug>.<lang>.md   articles
-app/
-  app.vue                 header + page + footer
-  pages/[[lang]]/index.vue          home: /, /fr, /es
-  pages/[[lang]]/work/[slug].vue    case studies
-  pages/blog/[slug].vue             articles (English only)
-  pages/mentions-legales.vue        legal notice (French law)
-  error.vue               404 page
-  composables/useSite.ts  current language, UI strings, SEO and JSON-LD helpers
-  components/             SiteHeader, SiteFooter, RailoraLive (live band)
-  assets/main.css
-shared/utils/locale.ts    languages and localized paths (app and server)
-server/routes/            sitemap.xml and llms.txt, prerendered
-public/                   images, fonts, CVs, letters (PDF), robots.txt, _redirects, _headers
-```
-
-## Commands
-
-```sh
-npm install
-npm run dev        # http://localhost:3000
-npm run preview    # production build served like Cloudflare (redirects, 404, clean URLs)
-npm run deploy     # build and deploy with Wrangler
-```
-
-Production deploys run from the Git integration of Cloudflare Workers (build command `npm run generate`, deploy command `npx wrangler deploy`), so the repository holds no deploy secret.
-
-## Adding a case study
-
-1. Add an entry to `caseStudies` in `content/profile.json` (slug, title, description, image, `ogImage`). Give it a `panel` to show it as a large panel on the home page, and set `caseStudy: "<slug>"` on the matching `work` or `sideProjects` entry.
-2. Write `content/work/<slug>.en.md`, `.fr.md` and `.es.md`.
-3. Run `npm run generate`. The page, its three URLs, `hreflang` links, the sitemap and `llms.txt` follow.
-
-No Vue code is needed. A broken internal link fails the build.
-
-## How AI was used
-
-This site was designed and built with AI agents (Claude Code), with a human deciding every step:
-
-- **Research.** Retrieval agents gathered sources on portfolio patterns, how clients and recruiters scan pages, web credibility research, multilingual SEO, structured data and AI crawlers. Every claim was logged with its URL and date, and a separate agent checked it adversarially before it reached a decision.
-- **Architecture.** An architect agent reviewed the plan against the installed Nuxt version and cut what was not needed (CMS, client-side rendering, CSS framework, analytics script).
-- **Review.** Persona agents (client, recruiters in three markets, an AI assistant) and code, accessibility and SEO reviewers checked each iteration against the running site.
-- **Content.** Every fact comes from a single curated career profile that also feeds the CVs and other profiles; agents may not add a claim that is not in it.
-
-## License
-
-Code: [MIT](LICENSE). Content, photos, logos and CVs are not covered by the license: all rights reserved. Company logos belong to their owners. Flags come from [flag-icons](https://github.com/lipis/flag-icons) (MIT).
+This repository is the source of [quentinaslan.com](https://quentinaslan.com): Nuxt 4, no client JavaScript, three languages, deployed on Cloudflare Workers. Setup, structure and conventions are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).

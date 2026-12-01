@@ -1,6 +1,6 @@
 # Working on this repository (humans and AI agents)
 
-Read [README.md](README.md) first.
+Read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) first.
 
 ## Rules
 
